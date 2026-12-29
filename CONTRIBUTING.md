@@ -8,7 +8,7 @@ Usamos **GitHub flow** com branches curtas, próximo do *trunk-based development
 2. Crie uma branch a partir da `main` atualizada, com o nome `tipo/descricao-curta` (ex.: `feat/busca-eventos`, `fix/data-invalida`).
 3. Faça commits pequenos, seguindo [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/) (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`).
 4. Abra o **pull request** cedo (pode ser *draft*) com `Closes #N` na descrição.
-5. O merge na `main` só acontece com **CI verde** e **1 revisão aprovada**.
+5. O merge na `main` só acontece com **CI verde**. Trabalhando em dupla ou em time, também com **1 revisão aprovada**. Sozinho, releia o seu próprio diff antes do merge (o GitHub não deixa aprovar o próprio PR).
 6. A branch vive **no máximo 2 dias**. Se a funcionalidade for maior, integre aos poucos usando um **feature toggle** desligado.
 
 ## Regras da `main`
@@ -22,7 +22,7 @@ Usamos **GitHub flow** com branches curtas, próximo do *trunk-based development
 - [ ] Critérios de aceite da issue atendidos
 - [ ] Testes automatizados cobrindo a mudança, e `composer test` passando
 - [ ] CI verde no PR
-- [ ] Revisão aprovada
+- [ ] Revisão aprovada (em dupla ou time) ou diff relido pelo autor (sozinho)
 - [ ] Documentação atualizada (README, `.env.example`), se necessário
 - [ ] Funcionalidade incompleta protegida por feature toggle **desligado**
 

@@ -48,6 +48,13 @@ final class AplicacaoTest extends TestCase
         $this->assertCount(3, $eventos);
     }
 
+    public function testHeadUsaAsMesmasRotasDoGet(): void
+    {
+        $this->assertSame(200, $this->app->tratar('HEAD', '/')->status);
+        $this->assertSame(200, $this->app->tratar('HEAD', '/api/eventos')->status);
+        $this->assertSame(404, $this->app->tratar('HEAD', '/rota-que-nao-existe')->status);
+    }
+
     public function testCadastroValidoRedirecionaEPersiste(): void
     {
         $resposta = $this->app->tratar('POST', '/eventos', [
