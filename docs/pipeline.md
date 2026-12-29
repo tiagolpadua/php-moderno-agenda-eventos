@@ -1,6 +1,6 @@
 # Pipeline de entrega: Agenda de Eventos
 
-> Desenho feito na semana 3 e implementado na semana 4 em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+> Desenho feito na sprint 3 e implementado na sprint 4 em [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 
 ## Objetivo
 
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Princípios
 
-- **Construa uma vez, implante muitas.** A imagem é gerada uma única vez no estágio 2 e promovida entre ambientes. O que muda entre ambientes são só as **variáveis de ambiente**.
+- **Construa uma vez, implante muitas.** A imagem que vai para os ambientes é construída uma única vez, no estágio 2: a que passou no smoke test é a mesma que é publicada e promovida. O que muda entre ambientes são só as **variáveis de ambiente**.
 - **Falhe rápido.** Os testes mais rápidos rodam primeiro.
 - **A `main` está sempre verde.** Build quebrado se conserta em minutos ou se reverte (`git revert`).
 - **Tudo versionado.** Código, `Dockerfile`, `compose.yaml` e workflows ficam no repositório.
@@ -59,7 +59,7 @@ flowchart LR
 
 - **Feature toggles:** funcionalidades em andamento entram na `main` **desligadas** (ex.: `FEATURE_BUSCA`). A liberação é uma mudança de configuração, não de código.
 - **Rollback:** como cada imagem tem a tag do commit, voltar é reimplantar a tag anterior.
-- **Futuro:** com o NGINX como balanceador (semana 5), dá para fazer um *canary release*, enviando uma parte do tráfego para a nova versão.
+- **Futuro:** com o NGINX como balanceador (sprint 5), dá para fazer um *canary release*, enviando uma parte do tráfego para a nova versão.
 
 ## Decisões
 
@@ -78,7 +78,7 @@ Frequência de deploy · tempo de espera para mudanças (*change lead time*) · 
 | Estágio do desenho | Job no `ci.yml` | Gatilho |
 |---|---|---|
 | 1 · Commit | `testes` (matriz PHP 8.3 e 8.4: validate, lint, PHPUnit, `composer audit`) | Todo PR e push |
-| 2 · Aceite | `aceite` (`docker compose up` + `bin/smoke-test.sh`) e `imagem` (push no GHCR com tags `sha-xxxxxxx` e `latest`) | `aceite`: todo PR e push · `imagem`: só push na `main` |
+| 2 · Aceite | `aceite` (`docker compose up` + `bin/smoke-test.sh`) e `imagem` (publica no GHCR a mesma imagem aprovada no `aceite`, com tags `sha-xxxxxxx` e `latest`) | `aceite`: todo PR e push · `imagem`: só push na `main` |
 | 3 · Homologação | `homologacao` (environment `homologacao`) | Automático após `imagem` |
 | 4 · Produção | `producao` (environment `producao` com *required reviewers*) | Após aprovação manual |
 

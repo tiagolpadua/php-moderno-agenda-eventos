@@ -35,7 +35,7 @@ RUN mkdir -p var/data && chown -R www-data:www-data var
 USER www-data
 
 # Servidor embutido do PHP com 4 processos.
-# Serve para estudo; na semana 6 ele será trocado por PHP-FPM + NGINX.
+# Serve para estudo; na sprint 6 ele será trocado por PHP-FPM + NGINX.
 ENV PHP_CLI_SERVER_WORKERS=4
 EXPOSE 8000
 

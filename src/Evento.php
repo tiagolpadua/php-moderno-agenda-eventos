@@ -40,8 +40,11 @@ final readonly class Evento
             $erros['data'] = 'Informe uma data válida (AAAA-MM-DD).';
         }
 
-        if (trim((string) ($dados['local'] ?? '')) === '') {
+        $local = trim((string) ($dados['local'] ?? ''));
+        if ($local === '') {
             $erros['local'] = 'Informe o local do evento.';
+        } elseif (mb_strlen($local) > 120) {
+            $erros['local'] = 'O local deve ter no máximo 120 caracteres.';
         }
 
         return $erros;
