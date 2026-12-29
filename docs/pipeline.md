@@ -42,7 +42,7 @@ flowchart LR
 
 ## Princípios
 
-- **Construa uma vez, implante muitas.** A imagem é gerada uma única vez no estágio 2 e promovida entre ambientes. O que muda entre ambientes são só as **variáveis de ambiente**.
+- **Construa uma vez, implante muitas.** A imagem que vai para os ambientes é construída uma única vez, no estágio 2: a que passou no smoke test é a mesma que é publicada e promovida. O que muda entre ambientes são só as **variáveis de ambiente**.
 - **Falhe rápido.** Os testes mais rápidos rodam primeiro.
 - **A `main` está sempre verde.** Build quebrado se conserta em minutos ou se reverte (`git revert`).
 - **Tudo versionado.** Código, `Dockerfile`, `compose.yaml` e workflows ficam no repositório.
