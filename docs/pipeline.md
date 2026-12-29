@@ -78,7 +78,7 @@ Frequência de deploy · tempo de espera para mudanças (*change lead time*) · 
 | Estágio do desenho | Job no `ci.yml` | Gatilho |
 |---|---|---|
 | 1 · Commit | `testes` (matriz PHP 8.3 e 8.4: validate, lint, PHPUnit, `composer audit`) | Todo PR e push |
-| 2 · Aceite | `aceite` (`docker compose up` + `bin/smoke-test.sh`) e `imagem` (push no GHCR com tags `sha-xxxxxxx` e `latest`) | `aceite`: todo PR e push · `imagem`: só push na `main` |
+| 2 · Aceite | `aceite` (`docker compose up` + `bin/smoke-test.sh`) e `imagem` (publica no GHCR a mesma imagem aprovada no `aceite`, com tags `sha-xxxxxxx` e `latest`) | `aceite`: todo PR e push · `imagem`: só push na `main` |
 | 3 · Homologação | `homologacao` (environment `homologacao`) | Automático após `imagem` |
 | 4 · Produção | `producao` (environment `producao` com *required reviewers*) | Após aprovação manual |
 
