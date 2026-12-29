@@ -2,7 +2,7 @@
 #
 # Gera um certificado TLS AUTOASSINADO para localhost em nginx/certs/.
 # Serve para estudo e desenvolvimento: o navegador vai mostrar um aviso de segurança.
-# Para um certificado confiável localmente, use o mkcert (veja o material da semana 6).
+# Para um certificado confiável localmente, use o mkcert (veja o material da sprint 6).
 # Em produção, use um certificado de uma autoridade certificadora (ex.: Let's Encrypt).
 
 set -euo pipefail

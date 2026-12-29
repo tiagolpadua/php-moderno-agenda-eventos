@@ -1,4 +1,4 @@
-# NGINX da Agenda de Eventos (semana 6): HTTPS, FastCGI (PHP-FPM), cache, gzip e load balancing.
+# NGINX da Agenda de Eventos (sprint 6): HTTPS, FastCGI (PHP-FPM), cache, gzip e load balancing.
 #
 # Este arquivo é um TEMPLATE: ao iniciar, a imagem oficial do NGINX troca ${HTTPS_PORTA_PUBLICA}
 # pelo valor da variável de ambiente e grava o resultado em /etc/nginx/conf.d/default.conf.
