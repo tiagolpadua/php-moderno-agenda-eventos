@@ -89,6 +89,7 @@ flowchart LR
 | API gateway | `/api/v1/eventos` → `/api/eventos` e rate limit de 10 req/s por IP (`429` em JSON) |
 | Cache | Respostas da API guardadas por 10 s: `X-Cache-Status: MISS → HIT`, e `STALE` se o PHP cair |
 
+As medições e a comparação dos algoritmos estão em [docs/performance.md](docs/performance.md).
 Verifique com `bin/verificar-nginx.sh`. A configuração está em [`nginx/templates/default.conf.template`](nginx/templates/default.conf.template).
 
 ## Pipeline (CI/CD)
@@ -115,7 +116,7 @@ Para usar outro banco, defina variáveis de ambiente:
 bin/             comandos de linha (migrar.php, smoke-test.sh, verificar-nginx.sh, gerar-certificado.sh)
 nginx/           configuração do NGINX (template, FastCGI, cache e certificados)
 docker/          configuração do PHP-FPM e do OPcache usada na imagem
-docs/            documentação (desenho do pipeline)
+docs/            documentação (desenho do pipeline e medições de desempenho)
 public/          ponto de entrada (index.php) e arquivos estáticos (css)
 src/             código da aplicação (namespace App\)
 templates/       HTML das páginas

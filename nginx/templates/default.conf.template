@@ -43,7 +43,10 @@ upstream agenda_app {
     zone agenda_app 64k;
     server app:9000 resolve;            # FastCGI na porta 9000 de cada réplica
 
-    keepalive 16;                       # reaproveita conexões com o PHP-FPM
+    # Conexões ociosas reaproveitadas, POR PROCESSO do NGINX. Cada uma prende um processo do
+    # PHP-FPM: mantenha (processos do NGINX × keepalive) abaixo de (réplicas × pm.max_children),
+    # senão as requisições novas ficam na fila. Detalhes em docs/performance.md.
+    keepalive 2;
 }
 
 # ------------------------------------------------------------------
