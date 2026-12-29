@@ -61,9 +61,11 @@ final class Database
 
         if ((int) $pdo->query('SELECT COUNT(*) FROM eventos')->fetchColumn() === 0) {
             $repositorio = new EventoRepository($pdo);
-            $repositorio->criar(new Evento(null, 'Boas práticas em prontuário eletrônico', '2026-11-10', 'Auditório principal'));
-            $repositorio->criar(new Evento(null, 'Ética médica e redes sociais', '2026-11-24', 'Online'));
-            $repositorio->criar(new Evento(null, 'Atualização em emergências clínicas', '2026-12-08', 'Sala 3'));
+            // Datas relativas a hoje: os exemplos continuam sendo "próximos eventos" em qualquer turma.
+            $daquiA = static fn (int $dias): string => (new \DateTimeImmutable("+{$dias} days"))->format('Y-m-d');
+            $repositorio->criar(new Evento(null, 'Boas práticas em prontuário eletrônico', $daquiA(14), 'Auditório principal'));
+            $repositorio->criar(new Evento(null, 'Ética médica e redes sociais', $daquiA(28), 'Online'));
+            $repositorio->criar(new Evento(null, 'Atualização em emergências clínicas', $daquiA(42), 'Sala 3'));
         }
     }
 }

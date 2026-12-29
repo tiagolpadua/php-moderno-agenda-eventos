@@ -1,10 +1,10 @@
 # Agenda de Eventos
 
-Projeto-base da **Mentoria CREMESP · PHP Moderno** — trilha DevOps (semanas 1 a 6).
+Projeto-base da **Mentoria CREMESP · PHP Moderno** — trilha DevOps (sprints 1 a 6).
 
 É uma aplicação PHP **propositalmente pequena** (sem framework) para cadastro e consulta de eventos.
 O foco da trilha não é o código da aplicação, e sim tudo o que acontece em volta dele:
-versionamento, containers, pipelines de CI/CD e NGINX. A cada semana você vai evoluir este repositório com uma nova tarefa.
+versionamento, containers, pipelines de CI/CD e NGINX. A cada sprint você vai evoluir este repositório com uma nova tarefa.
 
 > A estrutura de pastas imita a de um projeto Laravel (`public/index.php` como ponto de entrada,
 > `composer.json`, `tests/`), então tudo o que construirmos aqui vale também para aplicações Laravel.
@@ -42,11 +42,11 @@ No seu repositório: **Code → Codespaces → Create codespace on main** e, no 
 
 ### Opção 3 — Docker
 
-Chega na **semana 2** 🙂
+Chega na **sprint 2** 🙂
 
 ## Banco de dados
 
-Por padrão a aplicação usa **SQLite** (arquivo em `var/data/agenda.sqlite`, criado automaticamente com 3 eventos de exemplo).
+Por padrão a aplicação usa **SQLite** (arquivo em `var/data/agenda.sqlite`, criado automaticamente com 3 eventos de exemplo, com datas nas próximas semanas).
 Para usar outro banco, defina variáveis de ambiente:
 
 | Variável | Exemplo |
@@ -69,9 +69,9 @@ var/data/        banco SQLite local (ignorado pelo Git)
 
 ## Tarefas da mentoria
 
-Clique no tema para abrir as atividades da semana (publicadas após cada mentoria).
+Clique no tema para abrir as atividades da sprint (publicadas após cada mentoria).
 
-| Semana | Tema | Tarefa |
+| Sprint | Tema | Tarefa |
 |---|---|---|
 | 1 | [GitHub](https://gist.github.com/tiagolpadua/920dd0c9cec883bb9c816c879f4adfd9) | Fluxo issue → branch → PR, conflito, Dependabot e primeira Action |
 | 2 | Docker | _em breve_ |

@@ -38,4 +38,11 @@ final class EventoTest extends TestCase
 
         $this->assertArrayHasKey('titulo', $erros);
     }
+
+    public function testLocalMuitoLongoEhRejeitado(): void
+    {
+        $erros = Evento::validar(['titulo' => 'Palestra', 'data' => '2026-11-10', 'local' => str_repeat('a', 121)]);
+
+        $this->assertArrayHasKey('local', $erros);
+    }
 }
