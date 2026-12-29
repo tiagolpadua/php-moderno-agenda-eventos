@@ -1,6 +1,6 @@
 # Pipeline de entrega: Agenda de Eventos
 
-> Documento de desenho (semana 3). A implementação no GitHub Actions é a tarefa da semana 4.
+> Documento de desenho (sprint 3). A implementação no GitHub Actions é a tarefa da sprint 4.
 
 ## Objetivo
 
@@ -59,7 +59,7 @@ flowchart LR
 
 - **Feature toggles:** funcionalidades em andamento entram na `main` **desligadas** (ex.: `FEATURE_BUSCA`). A liberação é uma mudança de configuração, não de código.
 - **Rollback:** como cada imagem tem a tag do commit, voltar é reimplantar a tag anterior.
-- **Futuro:** com o NGINX como balanceador (semana 5), dá para fazer um *canary release*, enviando uma parte do tráfego para a nova versão.
+- **Futuro:** com o NGINX como balanceador (sprint 5), dá para fazer um *canary release*, enviando uma parte do tráfego para a nova versão.
 
 ## Decisões
 
