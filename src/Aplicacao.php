@@ -35,6 +35,11 @@ final class Aplicacao
     {
         $caminho = '/' . trim($caminho, '/');
 
+        // HEAD (ex.: curl -I) segue as mesmas rotas do GET: o servidor envia só os cabeçalhos.
+        if ($metodo === 'HEAD') {
+            $metodo = 'GET';
+        }
+
         $resposta = match (true) {
             $metodo === 'GET' && $caminho === '/' => $this->paginaInicial($query),
             $metodo === 'POST' && $caminho === '/eventos' => $this->cadastrar($post),
